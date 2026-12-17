@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Accueil | Issé</title>
+    <script>
+      var theme = localStorage.getItem('theme')
+      if (theme) document.documentElement.setAttribute('data-theme', theme)
+    </script>
+    <script type="module" crossorigin src="./assets/main-KzXWrg5e.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/main-BcwzDQMt.css">
+  </head>
+  <body>
+    <div data-barba="wrapper">
+    <header>
+      <div class="navbar bg-base-200">
+        <div class="navbar-start">
+          <div class="dropdown">
+            <div tabindex="0" role="button" class="btn btn-ghost lg:hidden">
+              <span class="text-xl"><span class="icon-menu"></span></span>
+            </div>
+            <ul
+              tabindex="0"
+              class="menu menu-sm dropdown-content bg-base-200 rounded-box z-1 mt-3 w-52 p-2 shadow"
+            >
+              <li><a href="./index.html">Accueil</a></li>
+              <li><a href="./jeu.html">Jeu</a></li>
+              <li><a href="./contact.html">Contact</a></li>
+            </ul>
+          </div>
+          <a href="./index.html" class="btn btn-ghost text-xl gap-2">
+            <img
+              src="./assets/logo_isse_small-DRH0s5ws.webp"
+              alt="Logo"
+              class="h-10"
+            />
+            Issé
+          </a>
+        </div>
+        <div class="navbar-center hidden lg:flex">
+          <ul class="menu menu-horizontal px-1">
+            <li><a href="./index.html">Accueil</a></li>
+            <li><a href="./jeu.html">Jeu</a></li>
+            <li><a href="./contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="navbar-end gap-1">
+          <label
+            class="swap swap-rotate btn btn-ghost btn-circle"
+            aria-label="Changer le thème"
+          >
+            <input type="checkbox" class="theme-controller" value="dark" />
+            <span class="swap-off text-xl"><span class="icon-sun"></span></span>
+            <span class="swap-on text-xl"><span class="icon-moon"></span></span>
+          </label>
+          <button
+            id="btn-son"
+            type="button"
+            class="swap swap-rotate btn btn-ghost btn-circle"
+            aria-label="Activer ou couper le son"
+            aria-pressed="false"
+          >
+            <span class="swap-off text-xl"
+              ><span class="icon-volume-x"></span
+            ></span>
+            <span class="swap-on text-xl"
+              ><span class="icon-volume-2"></span
+            ></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <audio id="musique" loop autoplay muted preload="auto">
+      <source src="./assets/background_music.opus-CoJeCwgK.ogg" type="audio/ogg; codecs=opus">
+      <source src="./assets/background_music-BCmMgVdG.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="son-clic" preload="auto">
+      <source src="data:audio/ogg;base64,T2dnUwACAAAAAAAAAACF+2T7AAAAAFI9oncBE09wdXNIZWFkAQE4AYC7AAAAAABPZ2dTAAAAAAAAAAAAAIX7ZPsBAAAAaQZAlwE+T3B1c1RhZ3MNAAAATGF2ZjYwLjE2LjEwMAEAAAAdAAAAZW5jb2Rlcj1MYXZjNjAuMzEuMTAyIGxpYm9wdXNPZ2dTAAQYIQAAAAAAAIX7ZPsCAAAAqy+oIAlee351dG9tXEB4gApk1DE1ps+Xvi304QMkbN/hoNuG0jEkzgc2VikLD2WCOWwNAW/Uyp8Wlurz49CEMhqHkj0NqGCJePeHI8co9e5p8IbYuBHiU9WdYY85ACl5aJ4xoQkpHDhcAt87eIXOc1zHnSb1wub4CRBeQiP48LMA/iUd6Tcg3aOJwrR2dqVoC1EDVywB5M7fzqc85uBJVJjQ8qAW4XJKemYcuXtISxbucfzrW5X+6qEpGSeFhk6MmSljqQiEzf2FyD1QKoTu6YW7aO3wkNmzef9IHxdCGSp4kDfUsawteISpADaELjcLwUsTMbolxVIBM1t5X7kUEGDvIvjzRLRiZc6fofF1xn54s1dM3+rB945bvZrkVtD9jzIl5RC3hXSCtSDyQYcuYurrhzbk66cBak3uTUk4sDI7cPOs0EERj6YmB1wc3rJ65So1Iq7XRcz3D3RSRhGX8Nu1Us8LeJLlSK1Yc9aVsuZesjuCYorzGd42olWlV3Sdu+jk1d9Wiza5fjNimVKkFfG8yBymYguqFswwjrJjw7yhA7m8YQlKXTMnwssJCLtn3c3dc8ybZydYvlrZeRnS6KgTM5uu6V0usfqUxM920uMXqsd5/ivQsMLyeI+uda6J/Hi98bxhkOXQNY6d/eBd4fq4wTfJAPI76/2HnTQP5ObT3geZcfD00d6r7QGJjC0FGMFfebWWG/5QT4Xmx1V/YWf3YYzHqgi56Xx9xAsGeClYJQd/Dd3rdCn2ofE0jPIGMw4zqKugy1ep5GKxbdd4jp0en7xePvGZfeeLvcVCnV9zUyY8DIJxwx1Xchzhs23oDSpUM/53wnuLyjKKNFTgSORC3HiWRFz0qfJda+dKZTgRjqi79Pb8ZIe7nVBTgpj9+MqE11AFvaL1EZC9kxX26AWKG1ngG8pb5T5lYc14OmYL6aYRAdEeUNTDUuigy9mCYwMXdwu4Fr5F6rmHxyywjd9qsWzenYDA0RsHty0aba9ZYrvj/Naxa3mr8fh5ABS9nDHInJW2xzyhuUrBbcif1oISNiN4d+ENXlTDmyGrmUjkDQ1JYRwszA/KeAViAA3FQnjhO8oKJcdN9ShlZtQ2zq8xXhHvwaY8mntPF7Wyojh4CiiOwVd8y/ZtEE43yW3gdNFa91cBUYDQ87SO2R2j4c/nmjIZNMVdMoizIH0smpLDWElRvT54DbCE0XGK/tnRW1HgVMvUiOFkM1Jl4yL6AaUSjoaJ5zUka3C/efQUXY36j6A15J2ijjdu+WSnWfdUKdc3OC2e" type="audio/ogg; codecs=opus">
+      <source src="./assets/click-16OHIktU.mp3" type="audio/mpeg">
+    </audio>
+
+    <main data-barba="container" data-barba-namespace="accueil">
+      <!-- Titre de la page -->
+      <h1 class="text-4xl font-bold p-8">Accueil</h1>
+
+
+      <!-- Section hero -->
+
+      <!-- Ne pas oublier de faire un edit de gameplay du jeu comme background, il est important de suivre les formats de fichier demandés par le prof pour ne pas rendre le site web trop lourd -->
+      <div class="hero bg-base-200 min-h-screen relative">
+        <video autoplay muted loop playsinline class="absolute inset-0 size-full object-cover">
+          <source src="./assets/background_video_web03_TPF_light-IoLe0Hs1.webm" type="video/webm">
+        </video>
+        <div class="absolute inset-0 bg-base-100/40 backdrop-blur-md"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content text-center">
+          <div class="max-w-md">
+            <h1 class="text-5xl font-bold">Issé</h1>
+            <p id="hero-texte" class="py-6">
+            </p>
+            <a
+              href="https://kinjeky.itch.io/isse"
+              target="_blank"
+              rel="noopener"
+              class="btn btn-primary"
+              >Commencez à jouer</a
+            >
+          </div>
+
+        </div>
+
+        <svg id="kinjeky" viewBox="0 0 520 220" class="absolute bottom-2 right-2 w-32 overflow-visible pointer-events-none text-base-content" role="img" aria-label="Kinjeky">
+          <path id="kj-guide" d="M20,140 L20,40 L20,92 L62,40 L20,92 L62,140 L110,140 L110,80 L110,140 L150,140 L150,80 L176,80 Q200,80 200,104 L200,140 L240,140 L240,162 Q240,180 222,180 Q240,180 240,162 L240,80 L240,140 L276,140 L276,110 L326,110 Q326,80 301,80 Q276,80 276,110 Q276,140 301,140 Q318,140 326,128 L360,140 L360,40 L360,104 L398,80 L360,104 L402,140 L430,140 L430,80 L430,140 L480,140 L480,80 L480,162 Q480,180 462,180"
+                fill="none" stroke="currentColor" stroke-opacity="0.18" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+          <path id="kj-trace" d="M20,140 L20,40 L20,92 L62,40 L20,92 L62,140 L110,140 L110,80 L110,140 L150,140 L150,80 L176,80 Q200,80 200,104 L200,140 L240,140 L240,162 Q240,180 222,180 Q240,180 240,162 L240,80 L240,140 L276,140 L276,110 L326,110 Q326,80 301,80 Q276,80 276,110 Q276,140 301,140 Q318,140 326,128 L360,140 L360,40 L360,104 L398,80 L360,104 L402,140 L430,140 L430,80 L430,140 L480,140 L480,80 L480,162 Q480,180 462,180"
+                fill="none" stroke="#e11d2a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"
+                style="filter: drop-shadow(0 0 6px rgba(225, 29, 42, 0.8))" />
+          <circle id="kj-point-i" class="kj-point" cx="110" cy="58" r="5" fill="#e11d2a" />
+          <circle id="kj-point-j" class="kj-point" cx="240" cy="58" r="5" fill="#e11d2a" />
+          <circle id="kj-bille" r="8" fill="#38bdf8" />
+        </svg>
+      </div>
+
+      <!-- Section de lancement  -->
+      <div class="">
+        <ul id="lancement" class="list bg-base-100 rounded-box shadow-md">
+          <li class="p-4 text-xl font-bold opacity-60 tracking-wide">
+            Lancement
+          </li>
+
+          <li class="list-row">
+            <div class="text-4xl font-thin opacity-30 tabular-nums">01</div>
+
+            <div class="list-col-grow">
+              <div>Date de sortie</div>
+              <div class="text-xs uppercase font-semibold opacity-60">
+                10 décembre 2026
+              </div>
+            </div>
+          </li>
+
+          <li class="list-row">
+            <div class="text-4xl font-thin opacity-30 tabular-nums">02</div>
+
+            <div class="list-col-grow">
+              <div>Plateforme</div>
+              <div class="text-xs uppercase font-semibold opacity-60">PC</div>
+            </div>
+          </li>
+
+          <li class="list-row">
+            <div class="text-4xl font-thin opacity-30 tabular-nums">03</div>
+            <div class="list-col-grow">
+              <div>Issé</div>
+              <div class="text-xs uppercase font-semibold opacity-60">
+                Appuyer sur le bouton pour accéder à itch.io
+              </div>
+            </div>
+            <a
+              href="https://kinjeky.itch.io/isse"
+              target="_blank"
+              rel="noopener"
+              class="btn btn-square btn-ghost"
+            >
+              <svg
+                aria-label="Play"
+                class="size-[1.2em]"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+              >
+                <g
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                  stroke-width="2"
+                  fill="none"
+                  stroke="currentColor"
+                >
+                  <path d="M6 3L20 12 6 21 6 3z"></path>
+                </g>
+              </svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </main>
+
+    <footer class="footer footer-center bg-base-200 p-4 text-sm">
+      <p>
+        Projet étudiant réalisé par Nanthapricha Beaulieu, Techniques
+        d'intégration multimédia, Collège Montmorency. Ce projet n'est pas
+        affilié aux détenteurs des droits.
+      </p>
+    </footer>
+    </div>
+
+  </body>
+</html>
